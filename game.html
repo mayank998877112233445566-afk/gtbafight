@@ -1,17 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Arena Fighters 3D</title>
-<style>
-body { margin: 0; overflow: hidden; font-family: Arial, sans-serif; background: #111; color: white; }
-#game-container { position: relative; width: 100vw; height: 100vh; }
-#ui { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
-.health-bar { position: absolute; top: 20px; width: 30%; height: 20px; background: #333; border: 2px solid #fff; border-radius: 5px; }
-#player-health { left: 5%; }
-#opponent-health { right: 5%; }
-.health-fill { height: 100%; width: 100%; background: #0f0; transition: width 0.2s; }
-#menu { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: all; }
-#menu h1 { font-size: 3em; margin-bottom: 20px; }
-.
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>GTBA Fight – Play</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+  <!-- 3D canvas goes here -->
+  <div id="game-container"></div>
+
+  <!-- ================= MENU ================= -->
+  <section id="menu" class="screen">
+    <header class="menu-head">
+      <a class="home-link" href="index.html">&larr; Home</a>
+      <h1>GTBA <span>FIGHT</span></h1>
+    </header>
+
+    <div class="menu-panel">
+      <h2>Pick your fighter</h2>
+      <div id="roster" class="roster"></div>
+
+      <div class="options">
+        <div class="opt">
+          <span class="opt-label">Arena</span>
+          <div class="seg" id="arenaSeg"></div>
+        </div>
+        <div class="opt">
+          <span class="opt-label">CPU level</span>
+          <div class="seg" id="diffSeg"></div>
+        </div>
+      </div>
+
+      <button id="btnStart" class="big-btn">Start fight</button>
+      <p class="help">
+        <b>Keyboard</b> A/D move &middot; W jump &middot; J punch &middot; K kick &middot; S or L block<br>
+        <b>Phone</b> on-screen buttons (landscape works best)
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="fighter-hud p1">
+        <div class="name-row"><span id="p1Name">PLAYER</span><span class="wins" id="p1Wins"></span></div>
+        <div class="bar"><div class="bar-trail" id="p1Trail"></div><div class="bar-fill" id="p1Bar"></div></div>
+      </div>
+
+      <div class="center-hud">
+        <div id="timer">60</div>
+        <div id="roundLabel">ROUND 1</div>
+      </div>
+
+      <div class="fighter-hud p2">
+        <div class="name-row"><span class="wins" id="p2Wins"></span><span id="p2Name">CPU</span></div>
+        <div class="bar"><div class="bar-trail" id="p2Trail"></div><div class="bar-fill" id="p2Bar"></div></div>
+      </div>
+    </div>
+
+    <div id="message"></div>
+
+    <div class="hud-tools">
+      <button id="btnMute" class="tool-btn" aria-label="Toggle sound">Sound on</button>
+      <button id="btnMenu" class="tool-btn" aria-label="Back to menu">Menu</button>
+    </div>
+  </div>
+
+  <!-- ================= TOUCH CONTROLS ================= -->
+  <div id="touch" class="hidden">
+    <div class="pad pad-left">
+      <button class="tbtn" data-act="left" aria-label="Move left">&#9664;</button>
+      <button class="tbtn" data-act="right" aria-label="Move right">&#9654;</button>
+    </div>
+    <div class="pad pad-right">
+      <button class="tbtn small" data-act="jump">Jump</button>
+      <button class="tbtn small" data-act="block">Block</button>
+      <button class="tbtn big kick" data-act="kick">Kick</button>
+      <button class="tbtn big punch" data-act="punch">Punch</button>
+    </div>
+  </div>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" class="screen hidden">
+    <div class="result-card">
+      <h2 id="resultTitle">YOU WIN</h2>
+      <p id="resultSub"></p>
+      <button id="btnRematch" class="big-btn">Rematch</button>
+      <button id="btnChange" class="ghost-btn">Change fighter</button>
+    </div>
+  </section>
+
+  <div id="rotate-hint" class="hidden">Rotate your phone sideways for the best view</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
